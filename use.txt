@@ -1,0 +1,51 @@
+# Copyright © 2025-2026 Jinan Nexus InfoTech Co., Ltd. 济南圈子信息技术有限公司
+# All Rights Reserved. 保留所有权利，未经授权禁止转载、修改、商用
+#
+# 软件名称: Nexus Orchestration 软件 V2.0
+# 核心声明：本软件所有代码/逻辑/设计均为纯自研开发，未引用任何第三方开源/商业代码
+# 软件著作权完整归属：济南圈子信息技术有限公司
+
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#         http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# 版本更新：V2.0 (2025-12) - 修复
+
+tar -zcvf NexusOrch.tar.gz --exclude='NexusOrch/user' NexusOrch
+tar -zcvf NexusOrch.tar.gz --exclude={'NexusOrch/user','NexusOrch/install','NexusOrch/output'} NexusOrch
+
+
+zip -r output_$(date +%Y%m%d).zip output/
+zip -r user_$(date +%Y%m%d).zip user/
+zip -r install_$(date +%Y%m%d).zip install/
+zip -r etc_$(date +%Y%m%d).zip etc/
+
+添加到计划任务中，每天自动执行一遍
+10 0 * * * /bin/bash /home/app/NexusOrch/bin/com/cron_log_encrypt_purge.sh  > /dev/null 2>&1
+10 0 * * * /bin/bash /root/NexusOrch/bin/com/batch_mysql_backup.sh /root/NexusOrch/etc/batch_mysql_backup.conf > /dev/null 2>&1
+01 8 * * * /bin/bash /root/NexusOrch/bin/com/batch_command_logger.sh /root/NexusOrch/etc/batch_command_logger.conf > /dev/null 2>&1
+15 0 * * * /bin/bash /root/NexusOrch/bin/com/batch_cleaner.sh /root/NexusOrch/etc/batch_cleaner.conf > /dev/null 2>&1
+#按照项目执行不同活动
+5 0 * * * source /root/.bash_profile && /usr/bin/echo "sdggzydzzz" | /bin/sh /dm/NexusOrch/bin/com/execute_project.sh >> /dm/NexusOrch/var/log/batch_cron.log 2>&1
+
+#连接达梦数据库，执行公共资源相关的sql,查询结果导入csv文件中
+
+1 0 * * * /bin/bash /dm/NexusOrch/bin/com/disql_batch_executor_non_escaped.sh /dm/dmdba/dmdbms/bin/disql LICENCE_AUTH "CNtrust@123" LOCALHOST 5236 /dm/tongji/sdggzydzzz$(date +\%Y-\%m-\%d) /dm/NexusOrch/etc/disql_query_executor_non_escaped/ >> /dm/NexusOrch/var/log/batch_cron.log 2>&1
+
+5 0 * * * source /home/dmdba/.bash_profile && /bin/sh /dm/NexusOrch/bin/com/batch_dmexp_full_backup.sh /dm/NexusOrch/etc/batch_dmexp_full_backup.conf >> /dm/NexusOrch/var/log/batch_cron.log 2>&1
+
+#10 9 * * * sh /dm/NexusOrch/tool/recursive_encrypt.sh /dm/tongji/sdggzydzzz$(date +%Y-%m-%d) >> /dm/NexusOrch/var/log/batch_cron.log 2>&1
+
+1 9 * * * /root/go-encrypt-transfer/uploadclient /dm/tongji/sdggzydzzz$(date +%Y-%m-%d) https://dzzz.amr.shandong.gov.cn:8080/upload >> /dm/NexusOrch/var/log/batch_cron.log 2>&1
+
+15 6 * * * source /home/dmdba/.bash_profile && /bin/sh /dm/NexusOrch/bin/com/batch_transfer.sh /dm/NexusOrch/etc/batch_transfer/batch_transfer_5.conf >> /dm/NexusOrch/var/log/batch_cron.log 2>&1
+
+15 5 * * * source /home/dmdba/.bash_profile && /bin/sh /dm/NexusOrch/bin/com/batch_cleaner.sh /dm/NexusOrch/etc/batch_cleaner.conf >> /dm/NexusOrch/var/log/batch_cron.log 2>&1

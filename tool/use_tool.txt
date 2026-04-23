@@ -1,0 +1,10 @@
+#连接数据库执行需要转义的sql
+#sh disql_query_executor_escaped.sh /dm/dmdba/dmdbms/bin/disql abc "password" LOCALHOST 5236 /dm/tongji/$(date +%Y-%m-%d)/2.csv 'SELECT COUNT(distinct(access_card_num)) FROM abc.INTE_LOG WHERE id >= '\''20230101'\'' and id < '\''date +%Y%m%d'\'' and interface_name='\''loginAuth'\'' and access_name NOT LIKE '\''%测试%'\'' and SYS_CODE in('\''23424rs'\'','\''qefqef'\'','\''vfqwetqwer'\'','\''qfw3efrq'\'');'
+
+#连接数据库执行复杂sql
+#sh disql_query_executor_non_escaped.sh /dm/dmdba/dmdbms/bin/disql abc "password" LOCALHOST 5236 /dm/tongji/$(date +%Y-%m-%d)/30_1.csv @/dm/NexusOrch/etc/disql_query_executor_non_escaped/30_1.sql
+
+#连接数据库执行简单sql
+#sh disql_query_executor_non_escaped_simple.sh /dm/dmdba/dmdbms/bin/disql abc "password" localhost 5236 "/dm/tongji/$(date +%Y-%m-%d)/15.csv" "SELECT COUNT(*) FROM abc.INTE_LOG WHERE id >= '20230101' and id < '$(date +%Y%m%d)' and ine='bcVifSn' and ass_nae NOT LIKE '%test%';"
+
+

@@ -1,0 +1,23 @@
+#配置文件：batch_transfer_file_1.conf 
+#含义：更新东方通中间件的授权文件
+#命令：sh /dzzz/NexusOrch/bin/com/batch_transfer_file.sh /dzzz/NexusOrch/etc/batch_transfer_file/batch_transfer_file_1.conf
+
+#配置文件：batch_transfer_file_2.conf 
+#含义：将JDBC驱动传输到指定目录下
+#命令：sh /dzzz/NexusOrch/bin/com/batch_transfer_file.sh /dzzz/NexusOrch/etc/batch_transfer_file/batch_transfer_file_2.conf
+
+#配置文件：batch_transfer_file_3.conf 
+#含义：将系统镜像传输到指定目录下
+#命令：sh /dzzz/NexusOrch/bin/com/batch_transfer_file.sh /dzzz/NexusOrch/etc/batch_transfer_file/batch_transfer_file_3.conf
+
+#配置文件：batch_transfer_file_4.conf
+#含义：将主节点保存的各从节点InforSuiteLB的配置文件发送到各从节点InforSuiteLB的conf目录下，替换原配置>文件
+#命令：sh /dzzz/NexusOrch/bin/com/batch_transfer_file.sh /dzzz/NexusOrch/etc/batch_transfer_file/batch_transfer_file_4.conf
+
+#配置文件：batch_transfer_file_5.conf
+#含义：tomcat的日志按照日期生成需要替换掉tomcat的catalina.sh文件，并重启服务。
+#命令：sh /dzzz/NexusOrch/bin/com/batch_transfer_file.sh /dzzz/NexusOrch/etc/batch_transfer_file/batch_transfer_file_5.conf
+
+#配置文件：batch_transfer_file_6.conf
+#含义：将备份文件传输到另一个服务器的指定目录下
+#命令：sh /dzzz/NexusOrch/bin/com/batch_transfer_file.sh /dzzz/NexusOrch/etc/batch_transfer_file/batch_transfer_file_6.conf

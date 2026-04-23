@@ -1,0 +1,23 @@
+#配置文件：batch_modify_file_parameter_1.conf
+#含义：tomcat按照日期生成日志，需要修改配置文件中的某些参数，可以执行这个脚本（注：除此之外，还需要使用install/catalina.sh更换tomcat原有的catalina.sh）
+#命令：sh /root/NexusOrch/bin/com/batch_modify_file_parameter.sh /root/NexusOrch/etc/batch_modify_file_parameter/batch_modify_file_parameter_1.conf
+
+#配置文件：batch_modify_file_parameter_2.conf
+#含义：通过/etc/login.defs配置文件设置口令最长使用周期为 90 天，最小修改间隔 1 天，最小长度≥16 位，过期前 7 天提醒
+#命令：sh /root/NexusOrch/bin/com/batch_modify_file_parameter.sh /root/NexusOrch/etc/batch_modify_file_parameter/batch_modify_file_parameter_2.conf
+
+#配置文件：batch_modify_file_parameter_3.conf
+#含义：使用pam_cracklib.so 模块的配置使密码符合等保四级要求（# 密码最小长度16位； 至少包含1个数字；至少包含1个大写字母 ；至少包含1个小写字母；至少包含1个特殊字符；新密码与旧密码至少有5个字符不同；最多允许3次输入错误 ；禁止密码包含用户名；禁止同一字符连续出现超过3次；禁止连续字符序列超过3位；强制包含4类字符；加载密码字典，防止弱密码）
+#命令：sh /root/NexusOrch/bin/com/batch_modify_file_parameter.sh /root/NexusOrch/etc/batch_modify_file_parameter/batch_modify_file_parameter_3.conf
+
+#配置文件：batch_modify_file_parameter_4.conf
+#含义：使用pam_pwhistory.so 模块的配置使密码符合等保四级要求（记录最近5次密码，禁止重复使用；对root用户同样生效）
+#命令：sh /root/NexusOrch/bin/com/batch_modify_file_parameter.sh /root/NexusOrch/etc/batch_modify_file_parameter/batch_modify_file_parameter_4.conf
+
+#配置文件：/root/NexusOrch/etc/batch_modify_file_parameter/batch_modify_file_parameter_5.conf
+#含义：实现登录失败次数限制（如 5 次失败后锁定）、锁定时间控制（如 15 分钟），并记录相关日志。在 /etc/pam.d/system-auth 中可通过 pam_tally2.so 或 pam_faillock.so 模块配置
+#命令：sh /root/NexusOrch/bin/com/batch_modify_file_parameter.sh /root/NexusOrch/etc/batch_modify_file_parameter/batch_modify_file_parameter_5.conf
+
+#配置文件：/root/NexusOrch/etc/batch_modify_file_parameter/batch_modify_file_parameter_6.conf
+#含义：中创中间件控制台用户登录被锁定后，修改/dzzz/dzzz7/InforSuiteAS_StE_V10.0.5.3.9-8087/as/domains/domain1/config/domain.xml，完成解锁
+#命令：sh /root/NexusOrch/bin/com/batch_modify_file_parameter.sh /root/NexusOrch/etc/batch_modify_file_parameter/batch_modify_file_parameter_6.conf

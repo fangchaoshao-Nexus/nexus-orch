@@ -1,0 +1,15 @@
+#配置文件：batch_transfer_1.conf 
+#含义：遇到NexusOrch升级，主从服务器都需要升级，此时需要将主服务器的更新同步到从服务器上
+#命令：sh /dzzz/NexusOrch/bin/com/batch_transfer.sh /dzzz/NexusOrch/etc/batch_transfer/batch_transfer_1.conf
+
+#配置文件：batch_transfer_2.conf 
+#将主节点之前保存的从节点NexusOrch下的etc和install文件传输到对应的从节点
+#命令：sh /dzzz/NexusOrch/bin/com/batch_transfer.sh /dzzz/NexusOrch/etc/batch_transfer/batch_transfer_2.conf
+
+#配置文件：batch_transfer_3.conf
+#将从节点NexusOrch下的etc文件传输到主节点对应的从节点目录下
+#命令：sh /dzzz/NexusOrch/bin/com/batch_transfer.sh /dzzz/NexusOrch/etc/batch_transfer/batch_transfer_3.conf
+
+#配置文件：batch_transfer_5.conf
+#将备份文件传输到另一个服务器的指定目录下
+#命令：sh /dzzz/NexusOrch/bin/com/batch_transfer.sh /dzzz/NexusOrch/etc/batch_transfer/batch_transfer_5.conf

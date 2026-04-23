@@ -1,0 +1,53 @@
+#配置文件：batch_execute_command_1.conf 
+#含义：在从服务器上初次部署PHmonitor前，主服务器需要在从服务器添加环境变量
+#命令：sh /dzzz/PHmonitor/bin/com/batch_execute_command.sh /dzzz/PHmonitor/etc/batch_execute_command/batch_execute_command_1.conf
+
+#配置文件：batch_execute_command_2.conf 
+#含义：删除错误的系统镜像
+#命令：sh /dzzz/PHmonitor/bin/com/batch_execute_command.sh /dzzz/PHmonitor/etc/batch_execute_command/batch_execute_command_2.conf
+
+#配置文件：batch_execute_command_3.conf 
+#含义：挂载系统镜像
+#命令：sh /dzzz/PHmonitor/bin/com/batch_execute_command.sh /dzzz/PHmonitor/etc/batch_execute_command/batch_execute_command_3.conf
+
+#配置文件：batch_execute_command_4.conf 
+#含义：在从服务器上初次部署PHmonitor前，主服务器需要在远端服务器执行创建PHmonitor目录的命令
+#命令：sh /dzzz/PHmonitor/bin/com/batch_execute_command.sh /dzzz/PHmonitor/etc/batch_execute_command/batch_execute_command_4.conf
+
+#配置文件：batch_execute_command_5.conf 
+#含义：创建用户并设置密码
+#命令：sh /dzzz/PHmonitor/bin/com/batch_execute_command.sh /dzzz/PHmonitor/etc/batch_execute_command/batch_execute_command_5.conf
+
+#配置文件：batch_execute_command_6.conf 
+#含义：安装JDK
+#命令：sh /dzzz/PHmonitor/bin/com/batch_execute_command.sh /dzzz/PHmonitor/etc/batch_execute_command/batch_execute_command_6.conf
+
+#配置文件：batch_execute_command_7.conf 
+#含义：在主节点上执行，在主节点上创建从节点服务包和关键配置文件的存储路径
+#命令：sh /dzzz/PHmonitor/bin/com/batch_execute_command.sh /dzzz/PHmonitor/etc/batch_execute_command/batch_execute_command_7.conf
+
+#配置文件：batch_execute_command_8.conf 
+#含义：将老版本上的文件拿到新版本的目录下
+#命令：sh /dzzz/PHmonitor/bin/com/batch_execute_command.sh /dzzz/PHmonitor/etc/batch_execute_command/batch_execute_command_8.conf
+
+#配置文件：batch_execute_command_9.conf 
+#含义：安装tcl和expect
+#命令：sh /dzzz/PHmonitor/bin/com/batch_execute_command.sh /dzzz/PHmonitor/etc/batch_execute_command/batch_execute_command_9.conf
+
+#配置文件：batch_execute_command_10.conf 
+#含义：配置从服务器的防火墙
+#命令：sh /dzzz/PHmonitor/bin/com/batch_execute_command.sh /dzzz/PHmonitor/etc/batch_execute_command/batch_execute_command_10.conf
+
+#配置文件：batch_execute_command_11.conf 
+#含义：将tongweb的授权文件放到指定目录下
+#命令：sh /dzzz/PHmonitor/bin/com/batch_execute_command.sh /dzzz/PHmonitor/etc/batch_execute_command/batch_execute_command_11.conf
+
+#配置文件：batch_execute_command_12.conf 
+#含义：安装tongweb7
+#命令：sh /dzzz/PHmonitor/bin/com/batch_execute_command.sh /dzzz/PHmonitor/etc/batch_execute_command/batch_execute_command_12.conf
+
+#配置文件：batch_execute_command_13.conf 
+#含义：启动Tongweb7
+#命令：sh /dzzz/PHmonitor/bin/com/batch_execute_command.sh /dzzz/PHmonitor/etc/batch_execute_command/batch_execute_command_13.conf
+
+
